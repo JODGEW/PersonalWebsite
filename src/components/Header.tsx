@@ -36,6 +36,18 @@ export default function Header() {
     return () => document.body.classList.remove('menu-open');
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        document.getElementById('menu-toggle')?.focus();
+      }
+    };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+
   const handleNavClick = useCallback(
     (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
       e.preventDefault();
@@ -47,6 +59,7 @@ export default function Header() {
 
   return (
     <>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <header className="site-header">
         <div className="header-inner">
           <a
@@ -74,6 +87,7 @@ export default function Header() {
                   key={id}
                   href={`#${id}`}
                   className={activeSection === id ? 'active' : ''}
+                  aria-current={activeSection === id ? 'location' : undefined}
                   onClick={(e) => handleNavClick(e, id)}
                 >
                   {label}
@@ -95,6 +109,7 @@ export default function Header() {
             </button>
 
             <button
+              id="menu-toggle"
               className="icon-btn menu-btn"
               aria-label="Toggle navigation menu"
               aria-expanded={menuOpen}

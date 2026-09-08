@@ -1,4 +1,4 @@
-import type { AboutRow, HeroFact, PersonalInfo, Stat } from '@/types';
+import type { AboutRow, HeroFact, PersonalInfo } from '@/types';
 
 export const personalInfo: PersonalInfo = {
   name: 'Wenhao He',
@@ -6,7 +6,7 @@ export const personalInfo: PersonalInfo = {
   role: 'Software Engineer',
   location: 'New York',
   email: 'wenhaohe8@gmail.com',
-  lede: 'I build AWS-backed AI products that hold up in production, and I measure whether they do.',
+  lede: 'I build and operate AI applications, combining LLM workflows with evaluation, evidence checks, and full-stack delivery.',
   siteUrl: 'https://wenhaohe.com',
   linkedIn: 'https://www.linkedin.com/in/wenhao-he-77126a230/',
   blogUrl: 'https://blog.wenhaohe.com',
@@ -21,38 +21,14 @@ export const heroFacts: HeroFact[] = [
   { key: 'Based in', value: 'New York, NY' },
 ];
 
-export const stats: Stat[] = [
-  {
-    value: '20ms',
-    label: 'Cached analysis, down from a 34s median across 140 requests',
-    source: 'ResumeMatch',
-  },
-  {
-    value: '71%',
-    label:
-      'Of AI rewrite edits proposed keywords the résumé never supported — caught offline, guarded at generation',
-    source: 'ResumeMatch',
-  },
-  {
-    value: '2.9%',
-    label: 'Unsupported claims, down from 6.4% on a frozen 32-case baseline',
-    source: 'Financial Document Agent',
-  },
-  {
-    value: '44',
-    label: 'Contrast failures a WCAG re-run caught, traced to five design tokens',
-    source: 'ResumeMatch · 508 / 2.1 AA',
-  },
-];
-
 export const aboutRows: AboutRow[] = [
   {
     label: 'Focus',
-    value: 'AWS-backed AI products, LLM validation, and full-stack systems.',
+    value: 'Reliable AI applications: LLM workflows, RAG agents, evaluation, and product delivery.',
   },
   {
     label: 'Currently',
-    value: 'Software Engineer & Founder at ResumeMatch, New York.',
+    value: 'Founder & Software Engineer at ResumeMatch.',
   },
   {
     label: 'Education',
@@ -60,8 +36,7 @@ export const aboutRows: AboutRow[] = [
       'M.S. Artificial Intelligence and B.S. Computer Science, University at Buffalo (SUNY).',
   },
   {
-    label: 'Interests',
-    value:
-      'Production AI systems, LLM evaluation, RAG agents, event-driven backends, cloud cost optimization, and developer-quality tooling.',
+    label: 'Certification',
+    value: 'AWS Certified Developer – Associate · Issued February 2026.',
   },
 ];

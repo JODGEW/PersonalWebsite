@@ -10,7 +10,9 @@ const topicIcons: Record<string, React.ComponentType> = {
 };
 
 export default function Blog() {
-  const { latestPost } = blogData;
+  const { featuredPost, latestPost } = blogData;
+  const isFeaturedLatest = latestPost.title.replace(/’/g, "'") ===
+    featuredPost.title.replace(/’/g, "'");
 
   return (
     <section className="section" id="blogs">
@@ -20,24 +22,37 @@ export default function Blog() {
         <div className="writing-grid">
           <div className="writing-main">
             <div className="post-meta">
-              <span className="live-dot" aria-hidden="true" />
-              <span className="label">Latest post</span>
-              {latestPost.dateText && (
+              <span className="label">Featured essay</span>
+              {isFeaturedLatest && latestPost.dateText && (
                 <span className="date">{latestPost.dateText}</span>
               )}
             </div>
-
             <a
-              href={latestPost.url}
+              href={featuredPost.url}
               className="post-title"
               target="_blank"
               rel="noopener noreferrer"
             >
-              {latestPost.title}
-              <ArrowUpRight />
+              {featuredPost.title} <ArrowUpRight />
             </a>
-
-            <p className="writing-desc">{blogData.description}</p>
+            <p className="writing-desc">{featuredPost.description}</p>
+            {!isFeaturedLatest && <div className="latest-writing">
+              <div className="post-meta">
+                <span className="label">Latest post</span>
+                {latestPost.dateText && (
+                  <span className="date">{latestPost.dateText}</span>
+                )}
+              </div>
+              <a
+                href={latestPost.url}
+                className="text-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {latestPost.title}
+                <ArrowUpRight />
+              </a>
+            </div>}
           </div>
 
           <div className="writing-side">

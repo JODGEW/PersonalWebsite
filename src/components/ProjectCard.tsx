@@ -9,17 +9,18 @@ import AudioPlayer from './AudioPlayer';
 
 interface Props {
   project: ProjectItem;
-  flip: boolean;
+  featured: boolean;
+  index: number;
 }
 
-export default function ProjectRow({ project, flip }: Props) {
+export default function ProjectRow({ project, featured, index }: Props) {
   const lightbox = useLightbox();
   const { ref, active } = useScrollReveal<HTMLElement>();
 
   return (
     <article
       ref={ref}
-      className={`work-row reveal ${flip ? 'flip' : ''} ${active ? 'active' : ''}`}
+      className={`work-row reveal ${featured ? 'featured' : ''} ${active ? 'active' : ''}`}
     >
       <div className="work-media">
         {project.mediaType === 'image' && project.imageSrc && (
@@ -31,7 +32,7 @@ export default function ProjectRow({ project, flip }: Props) {
                 className={project.imageFit === 'cover' ? 'fit-cover' : undefined}
                 width={900}
                 height={540}
-                sizes="(max-width: 768px) 100vw, 50vw"
+                sizes="(max-width: 768px) 100vw, 550px"
               />
             </div>
             <button
@@ -55,9 +56,14 @@ export default function ProjectRow({ project, flip }: Props) {
       </div>
 
       <div className="work-text">
-        <div className="work-kind">{project.kind}</div>
+        <div className="work-kind"><span>{project.kind}</span><span className="work-number">{String(index).padStart(2, '0')}</span></div>
         <h3 className="work-title">{project.title}</h3>
         <p className="work-desc">{project.description}</p>
+        {project.evidence?.map((item) => (
+          <p className="work-desc" key={item.label}>
+            <strong>{item.label}.</strong> {item.text}
+          </p>
+        ))}
 
         <div className="chip-row">
           {project.techStack.map((tech) => (

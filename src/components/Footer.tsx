@@ -3,7 +3,7 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <span>&copy; 2026 Wenhao He</span>
-        <span>New York, NY</span>
+        <a href="/terminal/">A little more curious? Try the terminal ↗</a>
       </div>
     </footer>
   );

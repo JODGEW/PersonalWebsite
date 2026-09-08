@@ -1,54 +1,57 @@
 import type { TimelineItem } from '@/types';
 
+// Roles and dates verified against LinkedIn on 2026-09-07.
+// Claims reconciled with the user-confirmed interview playbook on 2026-09-07.
 export const experience: TimelineItem[] = [
   {
-    date: 'Nov 2025 - Present',
+    date: 'Nov 2025 – Present',
     title: 'ResumeMatch',
-    subtitle: 'Software Engineer & Founder · New York',
+    subtitle: 'Founder & Software Engineer',
     bullets: [
-      'Built and operate resumematchapp.com solo on AWS serverless — Lambda, API Gateway, DynamoDB, S3, and CloudFront — with Cognito auth and per-plan usage limits enforced in the Lambdas rather than the client.',
-      'Audited the frontend against Section 508 / WCAG 2.1 AA and published a conformance report stating its own limits. A re-run caught 44 untested contrast failures in the light theme, traced them to five design-token values, and cleared all five audited routes in both themes.',
-      'Cut repeat analyses from a 34s median to 20ms with a DynamoDB cache (SHA-256 content hashing, gzip), measured across 140 production requests, and zeroed model cost on hits.',
-      'Caught the AI rewrite proposing keywords the source resume did not support in 22 of 31 edits — 71% — using an offline harness I built (10 resumes, 3 configs, 60 runs). Shipped a deterministic evidence guard that drops those at generation time; 26 rejections in production.',
-      'Ship through GitHub Actions, which gates every push on lint, tests, and build before the deploy job runs, then syncs to S3 and invalidates CloudFront over GitHub OIDC with no stored AWS keys.',
-      'Shipped a Mock AI Interview feature on Deepgram Nova-3 speech-to-text with per-session keyterm prompting derived from the resume and job description, plus Bedrock per-turn STAR feedback and an end-of-session assessment.',
+      'Built and operate a low-traffic AI beta for resume analysis and voice-based mock interviews, from the React interface to Python Lambda services, authentication, and monitoring.',
+      'Built an offline evaluation harness and a deterministic rewrite guard that checks declared keywords against source evidence. Guard precision is unmeasured and known bypasses remain; selected measurements appear in the project section.',
+      'Integrated a multi-model Bedrock pipeline, using Haiku for extraction and matching work and Sonnet for ranking and rewriting. Frontend CI/CD handles linting, tests, builds, and deployment; backend deployment is manual.',
+      'Added DynamoDB caching with SHA-256 content hashing and gzip compression to accelerate repeat analyses and eliminate model calls on cache hits.',
+      'Shipped voice-based mock interviews with Deepgram transcription, domain-specific key-term prompting, DynamoDB session state, and Bedrock feedback.',
     ],
   },
   {
-    date: 'Issued Feb 2026',
-    title: 'AWS Certified Developer, Associate',
-    subtitle: 'Amazon Web Services',
-    bullets: [],
-  },
-  {
-    date: 'Sep 2024 - Jun 2025',
-    title: 'Clipp Inc.',
-    subtitle: 'Full-Stack Software Engineer · New York',
+    date: 'Sep 2024 – Jun 2025',
+    title: 'Clipp',
+    subtitle: 'Software Engineer',
     bullets: [
-      'Eliminated N+1 queries and redundant frontend round-trips across ordering workflows by redesigning GraphQL schema and resolvers to batch nested order data.',
-      'Built a modular Jest test framework spanning Payments, Purchase Orders, and Returns, using strict TypeScript contract validation to catch cross-service data mismatches before release.',
-      'Fixed an invoice refund flow in the Next.js web app using shallow routing to keep URL query parameters in sync without remounting the page, inside a Yarn workspaces monorepo.',
+      'Addressed an N+1 query pattern with DataLoader in the GraphQL items resolver, batching order IDs into a single query without changing the schema. No before/after latency measurement was taken.',
+      'Built a modular Jest framework across Payments, Purchase Orders, and Returns, using TypeScript contract validation to catch cross-service mismatches.',
+      'Used Datadog logs to trace interrupted order processing to resolver timeouts and fix the underlying query patterns.',
+      'Built a Python ordering-chatbot MVP and recommended Botpress for conversation-flow control. The tool decision held during my tenure; the work did not reach a full launch.',
     ],
   },
   {
-    date: 'Apr 2024 - Sep 2024',
-    title: 'CAN International Corp.',
-    subtitle: 'Full-Stack Software Engineer · New York',
+    date: 'Apr 2024 – Sep 2024',
+    title: 'CAN International Corp',
+    subtitle: 'Software Engineer',
     bullets: [
-      'Removed manual data entry from the document intake pipeline by integrating Azure Form Recognizer, converting unstructured PDF job descriptions into validated typed JSON records.',
-      'Built and launched a React Native mobile app on Firebase and Azure supporting rewards, payments, and job board workflows.',
+      'Built and launched a React Native application using Firebase for rewards, payments, job listings, and member workflows.',
+      'Integrated Azure Logic Apps and Form Recognizer to extract PDF job-description fields and prefill forms, with manual-entry fallback. Adoption, time savings, and error rates were not tracked.',
+      'Resized and compressed profile images before upload to Firebase Storage to reduce transfer size.',
     ],
   },
   {
-    date: 'Aug 2022 - Jun 2024',
+    date: 'Aug 2022 – Jun 2024',
     title: 'M.S. Engineering Science (Artificial Intelligence)',
     subtitle: 'University at Buffalo, SUNY',
     bullets: [],
   },
   {
-    date: 'Aug 2018 - Jun 2022',
+    date: 'Aug 2018 – Jun 2022',
     title: 'B.S. Computer Science',
     subtitle: 'University at Buffalo, SUNY',
+    bullets: [],
+  },
+  {
+    date: 'Issued Feb 2026',
+    title: 'AWS Certified Developer – Associate',
+    subtitle: 'Amazon Web Services',
     bullets: [],
   },
 ];

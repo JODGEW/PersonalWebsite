@@ -18,13 +18,14 @@ export default function Contact() {
             something solid.
           </h2>
           <p className="contact-note">
-            Open to software engineering roles in New York and remote, and
-            always happy to talk about production AI, LLM evaluation, or
-            event-driven backends.
+            Building an AI application or adding AI to an existing product?
+            I’m interested in software engineering roles spanning LLM workflows,
+            evaluation, and full-stack product delivery.
           </p>
         </div>
 
         <div className="contact-actions">
+          <a href={`mailto:${personalInfo.email}`} className="contact-action filled"><span>Say hello</span><ArrowUpRight /></a>
           <button
             type="button"
             className="contact-action"

@@ -2,9 +2,8 @@
 
 import Image from 'next/image';
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
-import { heroFacts, personalInfo, stats } from '@/data/personal';
+import { heroFacts, personalInfo } from '@/data/personal';
 import { scrollToSection } from '@/lib/scroll';
-import ScrollReveal from './ScrollReveal';
 
 export default function Hero() {
   return (
@@ -17,7 +16,8 @@ export default function Hero() {
             </span>
           </div>
 
-          <h1 className="hero-title">{personalInfo.name}</h1>
+          <p className="hero-greeting">Hi, I’m Wenhao.</p>
+          <h1 className="hero-title">AI products.<br /><em>Reliability first.</em></h1>
 
           <p className="hero-lede">{personalInfo.lede}</p>
 
@@ -31,11 +31,9 @@ export default function Hero() {
             >
               ResumeMatch
             </a>
-            , a live AWS
-            product I designed, shipped, and operate solo, where a multi-pass
-            Bedrock pipeline scores and rewrites résumés and a content-hashed
-            cache answers repeats in 20ms. Before that, two years shipping
-            full-stack web and mobile features at NYC startups.
+            , a live beta where I build resume analysis and voice-interview features,
+            evaluate model outputs, and check suggested edits against source evidence.
+            I own the React interface, Python services, and AWS operations.
           </p>
 
           <div className="hero-actions">
@@ -70,9 +68,15 @@ export default function Hero() {
               Get in touch
             </a>
           </div>
+          <div className="hero-socials">
+            <a href={personalInfo.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
+            <a href="https://github.com/JODGEW" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} /></a>
+            <span>AWS Certified Developer</span>
+          </div>
         </div>
 
         <div className="hero-side">
+          <div className="portrait-label"><span className="portrait-dot" /> NEW YORK, NY</div>
           <div className="hero-portrait">
             <Image
               src={personalInfo.portraitPath}
@@ -80,7 +84,7 @@ export default function Hero() {
               width={480}
               height={600}
               priority
-              sizes="(max-width: 768px) 300px, 282px"
+              sizes="(max-width: 768px) 300px, 320px"
             />
           </div>
 
@@ -95,17 +99,7 @@ export default function Hero() {
         </div>
       </div>
 
-      <ScrollReveal>
-        <div className="stats">
-          {stats.map((stat) => (
-            <div key={stat.value + stat.source} className="stat">
-              <div className="stat-n">{stat.value}</div>
-              <div className="stat-label">{stat.label}</div>
-              <div className="stat-src">{stat.source}</div>
-            </div>
-          ))}
-        </div>
-      </ScrollReveal>
+      <div className="hero-bottom"><span>Evaluation, evidence, and production delivery.</span><a href="#projects">Explore selected work <ArrowDownRight size={16} /></a></div>
     </section>
   );
 }

@@ -3,23 +3,39 @@ import type { ProjectItem } from '@/types';
 export const projects: ProjectItem[] = [
   {
     title: 'ResumeMatch',
-    kind: 'Live product',
+    kind: 'Live beta · evaluation & evidence',
     mediaType: 'image',
     imageSrc: '/images/resumematch.png',
     description:
-      'A fully serverless AWS product I designed, shipped, and operate solo. A six-pass Bedrock pipeline routes schema extraction, keyword extraction, scoring, and gap analysis to Claude Haiku and missing-keyword ranking and rewriting to Claude Sonnet, behind a content-hashed DynamoDB cache that cut repeat analyses from a 34s median to 20ms. An offline harness caught the rewrite proposing keywords the source résumé never supported in 71% of edits, so a deterministic evidence guard now drops them at generation time. Around it sit a voice-first mock interview on Deepgram Nova-3 with per-session keyterm prompting and Bedrock STAR feedback, and a Kanban outreach tracker that scores whether an application is worth chasing.',
+      'A low-traffic AI beta for resume analysis and voice-based mock interviews. I built and operate the React interface, Python services, Bedrock pipeline, authentication, caching, and monitoring on AWS. The rewrite guard checks declared keywords against resume evidence; its precision is unmeasured and known bypasses remain.',
+    evidence: [
+      {
+        label: 'Rewrite evaluation',
+        text: 'In a July 11, 2026 offline sweep of 60 runs (10 fixtures × 3 configurations × 2 runs), the guard rejected 22 of 31 proposed edits as unevidenced. These are rule-based rejection judgments, not human-confirmed fabrications.',
+      },
+      {
+        label: 'Cache measurement',
+        text: 'Across 140 production log events from April 29–July 25, 2026, median Lambda-internal time was 20 ms for 20 cache hits and 34.2 s for 120 misses. Timing starts after text extraction and excludes event delivery, startup, OCR, and frontend polling; it is not end-to-end latency.',
+      },
+    ],
     links: [
       { label: 'Visit ResumeMatch', href: 'https://resumematchapp.com', external: true },
     ],
-    techStack: ['Python', 'React', 'AWS Bedrock', 'Lambda', 'DynamoDB', 'Stripe'],
+    techStack: ['Python', 'React', 'AWS Bedrock', 'Lambda', 'DynamoDB'],
   },
   {
     title: 'Financial Document Intelligence Agent',
-    kind: 'AI · governed RAG agent',
+    kind: 'Local project · RAG & grounding',
     mediaType: 'image',
     imageSrc: '/images/FDIA.png',
     description:
-      'A governance-first ReAct agent answering questions over SEC filings and compliance policies on Claude Haiku via Bedrock, across a 10-handler document-format registry, with context-policy admission dropping chunks before the model sees them and a per-answer JSONL audit trail — 689 logged runs, 27% multi-hop. Then I caught my own answer-trust layer flagging correct answers: it scored claims against 700-char-capped audit excerpts, so figures deeper in a chunk read as unsupported. Fixing that moved a frozen 32-case baseline from 6.4% to 2.9% unsupported claims and 75% to 84% grounded.',
+      'A personal RAG agent with local-first Chroma retrieval, web-search fallback, source-attributed answers, and an audit trail. I fixed a validator that checked truncated audit excerpts instead of full retrieved chunks. The RAG evaluation uses a small synthetic corpus; a separate comparison workflow uses real SEC filings. The project runs locally and has not been deployed.',
+    evidence: [
+      {
+        label: 'Grounding measurement',
+        text: 'After the fix, the mean per-case unsupported numeric-token substring rate across 23 local-retrieval cases fell from 6.4% to 2.9% in a rerun of the same 32 questions. This was a live-model rerun, not a controlled A/B test or a claim-level accuracy measure.',
+      },
+    ],
     links: [
       {
         label: 'View on GitHub',
@@ -31,11 +47,11 @@ export const projects: ProjectItem[] = [
   },
   {
     title: 'Order Processing System',
-    kind: 'Backend · event-driven',
+    kind: 'Local project · backend design',
     mediaType: 'image',
     imageSrc: '/images/order-processing-system.png',
     description:
-      'A Spring Boot event-driven order processing system with a transactional outbox, making order-event publication from PostgreSQL to Kafka reliable across service outages. Consumers are idempotent through a processed_events ledger with uniqueness constraints, so retries and redeliveries never execute an event twice.',
+      'A personal Spring Boot project implementing a PostgreSQL transactional outbox, a Kafka consumer with a processed-event ledger, and optimistic locking for order state. I checked the normal end-to-end path locally. Failure recovery, duplicate delivery, and concurrency behavior have not been verified.',
     links: [
       {
         label: 'View on GitHub',
@@ -52,7 +68,7 @@ export const projects: ProjectItem[] = [
     imageSrc: '/images/audio-cloning-paper.png',
     imageFit: 'cover',
     description:
-      "A deep learning project cloning a judge's voice to narrate the decision from Brown v. Board of Education, using speech synthesis techniques for realistic voice generation. Written up with Dr. David Doermann at University at Buffalo.",
+      "An M.S. capstone using a pretrained voice-cloning pipeline to narrate the decision from Brown v. Board of Education. My work covered preprocessing and inference, with no training or fine-tuning. Written up with Dr. David Doermann at University at Buffalo.",
     links: [
       { label: 'Read the paper', href: '/files/AudioCloning_Paper.pdf', external: true },
     ],

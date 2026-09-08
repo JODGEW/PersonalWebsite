@@ -64,6 +64,7 @@ export interface ProjectItem {
   expandSrc?: string;
   audioSrc?: string;
   description: string;
+  evidence?: { label: string; text: string }[];
   links: ProjectLink[];
   techStack: string[];
 }
@@ -81,6 +82,7 @@ export interface BlogLatestPost {
 }
 
 export interface BlogData {
+  featuredPost: { title: string; url: string; description: string };
   latestPost: BlogLatestPost;
   description: string;
   topics: BlogTopic[];

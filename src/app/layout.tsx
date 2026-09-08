@@ -26,25 +26,34 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://wenhaohe.com'),
-  title: 'Wenhao He',
+  title: 'Wenhao He — Software Engineer',
   description:
-    'Wenhao He - AI & Software Engineer with expertise in Machine Learning, Computer Vision, and Full-Stack Development. UB graduate skilled in Python, TensorFlow, and cloud computing—building AI-driven, scalable solutions for real-world applications.',
+    'Wenhao He builds and operates AI applications with LLM workflows, evaluation, evidence checks, and full-stack delivery. Software engineer, ResumeMatch founder, and AWS Certified Developer in New York.',
   keywords: [
     'Software Engineer',
-    'Machine Learning',
-    'Data Analytics',
+    'AI Applications',
+    'LLM Evaluation',
+    'RAG',
+    'Full-Stack Development',
     'Python',
-    'TensorFlow',
-    'Software Development',
-    'Computer Vision',
+    'TypeScript',
+    'React',
+    'AWS',
   ],
   authors: [{ name: 'Wenhao He' }],
   openGraph: {
-    title: 'Wenhao He',
+    title: 'Wenhao He — Software Engineer',
     description:
-      'AI & Software Engineer leveraging ML, Deep Learning, and Full-Stack Development to build intelligent, scalable solutions.',
+      'AI products, reliability first. LLM applications, evaluation, evidence checks, and full-stack delivery by Wenhao He.',
     url: 'https://wenhaohe.com',
     type: 'website',
+    images: [{ url: '/og.png', width: 1730, height: 909, alt: 'Wenhao He — Software Engineer. Reliable AI products.' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Wenhao He — Software Engineer',
+    description: 'AI products, reliability first. LLM applications, evaluation, evidence checks, and full-stack delivery by Wenhao He.',
+    images: ['/og.png'],
   },
   other: {
     'theme-color': '#FAF8F4',
@@ -57,25 +66,24 @@ const jsonLd = {
   name: 'Wenhao He',
   url: 'https://wenhaohe.com',
   jobTitle: 'Software Engineer',
+  sameAs: ['https://www.linkedin.com/in/wenhao-he-77126a230/', 'https://github.com/JODGEW'],
   alumniOf: {
     '@type': 'CollegeOrUniversity',
     name: 'University at Buffalo',
   },
   knowsAbout: [
-    'Machine Learning',
-    'Data Analytics',
-    'Software Development',
-    'Computer Vision',
+    'AI Applications',
+    'LLM Evaluation',
+    'Retrieval-Augmented Generation',
+    'Full-Stack Development',
   ],
   skills: [
     'Python',
-    'SQL',
-    'JavaScript',
-    'TensorFlow',
-    'PyTorch',
+    'TypeScript',
     'React',
     'AWS',
-    'Azure',
+    'Azure Logic Apps',
+    'Azure Form Recognizer',
   ],
 };
 

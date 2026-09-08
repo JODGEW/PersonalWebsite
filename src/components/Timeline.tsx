@@ -16,9 +16,17 @@ export default function Timeline() {
                 <h3>{item.title}</h3>
                 <span className="org">{item.subtitle}</span>
               </div>
-              {item.bullets.map((bullet) => (
-                <p key={bullet.slice(0, 40)}>{bullet}</p>
-              ))}
+              {item.bullets[0] && <p>{item.bullets[0]}</p>}
+              {item.bullets.length > 1 && (
+                <details className="experience-details">
+                  <summary>More about this role</summary>
+                  <ul>
+                    {item.bullets.slice(1).map((bullet) => (
+                      <li key={bullet}>{bullet}</li>
+                    ))}
+                  </ul>
+                </details>
+              )}
             </div>
           </div>
         </ScrollReveal>
