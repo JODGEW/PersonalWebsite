@@ -7,16 +7,24 @@ export const projects: ProjectItem[] = [
     mediaType: 'image',
     imageSrc: '/images/resumematch.png',
     description:
-      'A low-traffic AI beta for resume analysis and voice-based mock interviews. I built and operate the React interface, Python services, Bedrock pipeline, authentication, caching, and monitoring on AWS. The rewrite guard checks declared keywords against resume evidence; its precision is unmeasured and known bypasses remain.',
-    evidence: [
+      'A low-traffic AI beta for resume analysis and voice-based mock interviews. I built and operate the React interface, Python services, Bedrock pipeline, authentication, caching, and monitoring on AWS. The rewrite guard checks declared keywords against resume evidence.',
+    results: [
       {
         label: 'Rewrite evaluation',
-        text: 'In a July 11, 2026 offline sweep of 60 runs (10 fixtures × 3 configurations × 2 runs), the guard rejected 22 of 31 proposed edits as unevidenced. These are rule-based rejection judgments, not human-confirmed fabrications.',
+        headline: 'Guard rejected **22 of 31** proposed edits as unevidenced',
+        meta: 'Offline sweep, July 11, 2026 · 60 runs',
       },
       {
         label: 'Cache measurement',
-        text: 'Across 140 production log events from April 29–July 25, 2026, median Lambda-internal time was 20 ms for 20 cache hits and 34.2 s for 120 misses. Timing starts after text extraction and excludes event delivery, startup, OCR, and frontend polling; it is not end-to-end latency.',
+        headline:
+          'Median Lambda-internal time **20 ms** on cache hit vs **34.2 s** on miss',
+        meta: '140 production log events, Apr 29–Jul 25, 2026 · 20 hits, 120 misses',
       },
+    ],
+    limits: [
+      'Sweep design: 10 fixtures × 3 configurations × 2 runs. Rejections are rule-based judgments, not human-confirmed fabrications.',
+      'Guard precision is unmeasured and known bypasses remain.',
+      'Cache timing starts after text extraction and excludes event delivery, startup, OCR, and frontend polling; it is not end-to-end latency.',
     ],
     links: [
       { label: 'Visit ResumeMatch', href: 'https://resumematchapp.com', external: true },
@@ -29,12 +37,19 @@ export const projects: ProjectItem[] = [
     mediaType: 'image',
     imageSrc: '/images/FDIA.png',
     description:
-      'A personal RAG agent with local-first Chroma retrieval, web-search fallback, source-attributed answers, and an audit trail. I fixed a validator that checked truncated audit excerpts instead of full retrieved chunks. The RAG evaluation uses a small synthetic corpus; a separate comparison workflow uses real SEC filings. The project runs locally and has not been deployed.',
-    evidence: [
+      'A personal RAG agent with local-first Chroma retrieval, web-search fallback, source-attributed answers, and an audit trail. I fixed a validator that checked truncated audit excerpts instead of full retrieved chunks.',
+    results: [
       {
         label: 'Grounding measurement',
-        text: 'After the fix, the mean per-case unsupported numeric-token substring rate across 23 local-retrieval cases fell from 6.4% to 2.9% in a rerun of the same 32 questions. This was a live-model rerun, not a controlled A/B test or a claim-level accuracy measure.',
+        headline:
+          'Unsupported numeric-token rate fell from **6.4% to 2.9%** after the fix',
+        meta: 'Mean per-case rate across 23 local-retrieval cases · same 32 questions rerun',
       },
+    ],
+    limits: [
+      'Live-model rerun, not a controlled A/B test or a claim-level accuracy measure. Metric is the unsupported numeric-token substring rate.',
+      'The RAG evaluation uses a small synthetic corpus; a separate comparison workflow uses real SEC filings.',
+      'Runs locally; not deployed.',
     ],
     links: [
       {
@@ -51,7 +66,11 @@ export const projects: ProjectItem[] = [
     mediaType: 'image',
     imageSrc: '/images/order-processing-system.png',
     description:
-      'A personal Spring Boot project implementing a PostgreSQL transactional outbox, a Kafka consumer with a processed-event ledger, and optimistic locking for order state. I checked the normal end-to-end path locally. Failure recovery, duplicate delivery, and concurrency behavior have not been verified.',
+      'A personal Spring Boot project implementing a PostgreSQL transactional outbox, a Kafka consumer with a processed-event ledger, and optimistic locking for order state.',
+    limits: [
+      'The normal end-to-end path was checked locally.',
+      'Failure recovery, duplicate delivery, and concurrency behavior have not been verified.',
+    ],
     links: [
       {
         label: 'View on GitHub',
@@ -68,7 +87,10 @@ export const projects: ProjectItem[] = [
     imageSrc: '/images/audio-cloning-paper.png',
     imageFit: 'cover',
     description:
-      "An M.S. capstone using a pretrained voice-cloning pipeline to narrate the decision from Brown v. Board of Education. My work covered preprocessing and inference, with no training or fine-tuning. Written up with Dr. David Doermann at University at Buffalo.",
+      'An M.S. capstone using a pretrained voice-cloning pipeline to narrate the decision from Brown v. Board of Education. Written up with Dr. David Doermann at University at Buffalo.',
+    limits: [
+      'My work covered preprocessing and inference on a pretrained pipeline, with no training or fine-tuning.',
+    ],
     links: [
       { label: 'Read the paper', href: '/files/AudioCloning_Paper.pdf', external: true },
     ],

@@ -50,7 +50,7 @@ export default function Contact() {
             href={personalInfo.resumePath}
             target="_blank"
             rel="noopener noreferrer"
-            className="contact-action filled"
+            className="contact-action"
           >
             <span>Download résumé</span>
             <ArrowDown />

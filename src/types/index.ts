@@ -23,11 +23,6 @@ export interface Stat {
   source: string;
 }
 
-export interface AboutRow {
-  label: string;
-  value: string;
-}
-
 export interface TimelineItem {
   date: string;
   title: string;
@@ -48,6 +43,17 @@ export interface ProjectLink {
 
 export type ProjectMediaType = 'image' | 'audio';
 
+export interface ProjectResult {
+  label: string;
+  /**
+   * The measurement in one line. Text wrapped in `**…**` renders in the accent
+   * colour, so the numbers read first.
+   */
+  headline: string;
+  /** How the number was obtained: sample, window, run count. */
+  meta: string;
+}
+
 export interface ProjectItem {
   title: string;
   /** Short editorial category shown above the title, e.g. "Live product". */
@@ -63,8 +69,12 @@ export interface ProjectItem {
   /** Larger asset opened by the lightbox, when it differs from the card image. */
   expandSrc?: string;
   audioSrc?: string;
+  /** Intro paragraph. Limitations live in `limits`, not here. */
   description: string;
-  evidence?: { label: string; text: string }[];
+  /** Headline measurements, shown above the fold of the card body. */
+  results?: ProjectResult[];
+  /** Method caveats and unverified behaviour, folded into a <details>. */
+  limits?: string[];
   links: ProjectLink[];
   techStack: string[];
 }

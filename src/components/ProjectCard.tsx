@@ -1,11 +1,29 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowUpRight, Expand } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Expand } from 'lucide-react';
 import type { ProjectItem } from '@/types';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useLightbox } from './ImageLightbox';
 import AudioPlayer from './AudioPlayer';
+
+/**
+ * Renders a result headline, showing the `**…**` spans in the accent colour so
+ * the measurement reads before the sentence around it.
+ */
+function headlineParts(headline: string) {
+  return headline
+    .split(/\*\*(.+?)\*\*/g)
+    .map((part, i) =>
+      i % 2 === 1 ? (
+        <span key={i} className="result-figure">
+          {part}
+        </span>
+      ) : (
+        part
+      )
+    );
+}
 
 interface Props {
   project: ProjectItem;
@@ -59,11 +77,32 @@ export default function ProjectRow({ project, featured, index }: Props) {
         <div className="work-kind"><span>{project.kind}</span><span className="work-number">{String(index).padStart(2, '0')}</span></div>
         <h3 className="work-title">{project.title}</h3>
         <p className="work-desc">{project.description}</p>
-        {project.evidence?.map((item) => (
-          <p className="work-desc" key={item.label}>
-            <strong>{item.label}.</strong> {item.text}
-          </p>
-        ))}
+
+        {project.results && (
+          <div className="result-list">
+            {project.results.map((result) => (
+              <div className="result" key={result.label}>
+                <div className="result-label">{result.label}</div>
+                <p className="result-headline">{headlineParts(result.headline)}</p>
+                <p className="result-meta">{result.meta}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {project.limits && (
+          <details className="work-limits">
+            <summary>
+              Method &amp; limits
+              <ChevronDown />
+            </summary>
+            <ul>
+              {project.limits.map((limit) => (
+                <li key={limit}>{limit}</li>
+              ))}
+            </ul>
+          </details>
+        )}
 
         <div className="chip-row">
           {project.techStack.map((tech) => (

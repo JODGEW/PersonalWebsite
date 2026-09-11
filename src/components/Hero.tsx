@@ -71,12 +71,10 @@ export default function Hero() {
           <div className="hero-socials">
             <a href={personalInfo.linkedIn} target="_blank" rel="noopener noreferrer">LinkedIn <ArrowUpRight size={13} /></a>
             <a href="https://github.com/JODGEW" target="_blank" rel="noopener noreferrer">GitHub <ArrowUpRight size={13} /></a>
-            <span>AWS Certified Developer</span>
           </div>
         </div>
 
         <div className="hero-side">
-          <div className="portrait-label"><span className="portrait-dot" /> NEW YORK, NY</div>
           <div className="hero-portrait">
             <Image
               src={personalInfo.portraitPath}
@@ -98,8 +96,6 @@ export default function Hero() {
           </dl>
         </div>
       </div>
-
-      <div className="hero-bottom"><span>Evaluation, evidence, and production delivery.</span><a href="#projects">Explore selected work <ArrowDownRight size={16} /></a></div>
     </section>
   );
 }

@@ -17,8 +17,7 @@ export const stack: StackRow[] = [
   },
   {
     label: 'Backend',
-    items:
-      'Python Lambda services · GraphQL · REST APIs · FastAPI (local project)',
+    items: 'Python Lambda services · GraphQL · REST APIs',
   },
   {
     label: 'Cloud & Data',
@@ -32,6 +31,6 @@ export const stack: StackRow[] = [
   },
   {
     label: 'Project Practice',
-    items: 'Java · Spring Boot · Kafka · PostgreSQL / SQL · Docker · Kubernetes (local kind)',
+    items: 'Java · Spring Boot · FastAPI · Kafka · PostgreSQL / SQL · Docker · Kubernetes',
   },
 ];
