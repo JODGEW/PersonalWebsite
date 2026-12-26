@@ -30,9 +30,9 @@ function paint(theme: ResolvedTheme) {
 /**
  * Three-state theme control on top of the pre-paint script in `layout.tsx`.
  *
- * The script stamps `data-theme` before first paint, so this hook never paints
- * on mount — it reads back what the script decided and only writes on a toggle
- * or an OS change. A pinned choice is stored; `system` clears the key, which is
+ * The script stamps `data-theme` before first paint, so on mount this hook only
+ * repeats what the script decided; after that it writes on a toggle or an OS
+ * change. A pinned choice is stored; `system` clears the key, which is
  * the same "no stored preference" state the script already falls back from.
  */
 export function useTheme() {
@@ -49,8 +49,11 @@ export function useTheme() {
     }
     const pref: ThemePreference =
       stored === 'light' || stored === 'dark' ? stored : 'system';
+    const theme = pref === 'system' ? systemTheme() : pref;
     setPreference(pref);
-    setResolved(pref === 'system' ? systemTheme() : pref);
+    setResolved(theme);
+    // Already painted, unless blocked storage made the pre-paint script bail out.
+    paint(theme);
   }, []);
 
   // While following the system, track it live — someone on macOS auto-appearance
@@ -63,7 +66,8 @@ export function useTheme() {
       setResolved(next);
       paint(next);
     };
-    sync();
+    // No initial sync(): on the first run `preference` is still the default
+    // 'system', and painting then would override a stored light/dark choice.
     mq.addEventListener('change', sync);
     return () => mq.removeEventListener('change', sync);
   }, [preference]);

@@ -5,7 +5,8 @@ export const projects: ProjectItem[] = [
     title: 'ResumeMatch',
     kind: 'Live beta · evaluation & evidence',
     mediaType: 'image',
-    imageSrc: '/images/resumematch.png',
+    imageSrc: '/images/resumematch.webp',
+    expandSrc: '/images/resumematch.png',
     description:
       'A low-traffic AI beta for resume analysis and voice-based mock interviews. I built and operate the React interface, Python services, Bedrock pipeline, authentication, caching, and monitoring on AWS. The rewrite guard checks declared keywords against resume evidence.',
     results: [
@@ -35,7 +36,8 @@ export const projects: ProjectItem[] = [
     title: 'Financial Document Intelligence Agent',
     kind: 'Local project · RAG & grounding',
     mediaType: 'image',
-    imageSrc: '/images/FDIA.png',
+    imageSrc: '/images/FDIA.webp',
+    expandSrc: '/images/FDIA.png',
     description:
       'A personal RAG agent with local-first Chroma retrieval, web-search fallback, source-attributed answers, and an audit trail. I fixed a validator that checked truncated audit excerpts instead of full retrieved chunks.',
     results: [
@@ -64,7 +66,8 @@ export const projects: ProjectItem[] = [
     title: 'Order Processing System',
     kind: 'Local project · backend design',
     mediaType: 'image',
-    imageSrc: '/images/order-processing-system.png',
+    imageSrc: '/images/order-processing-system.webp',
+    expandSrc: '/images/order-processing-system.png',
     description:
       'A personal Spring Boot project implementing a PostgreSQL transactional outbox, a Kafka consumer with a processed-event ledger, and optimistic locking for order state.',
     limits: [
@@ -84,7 +87,8 @@ export const projects: ProjectItem[] = [
     title: 'Audio Cloning on Historical Figures',
     kind: 'Research paper',
     mediaType: 'image',
-    imageSrc: '/images/audio-cloning-paper.png',
+    imageSrc: '/images/audio-cloning-paper.webp',
+    expandSrc: '/images/audio-cloning-paper.png',
     imageFit: 'cover',
     description:
       'An M.S. capstone using a pretrained voice-cloning pipeline to narrate the decision from Brown v. Board of Education. Written up with Dr. David Doermann at University at Buffalo.',
@@ -100,7 +104,8 @@ export const projects: ProjectItem[] = [
     title: 'Monocular Depth Estimation',
     kind: 'Research paper',
     mediaType: 'image',
-    imageSrc: '/images/MDE.png',
+    imageSrc: '/images/MDE.webp',
+    expandSrc: '/images/MDE.png',
     description:
       'An encoder-decoder CNN that estimates 3D distance from a single 2D image, with applications in robotics, autonomous vehicles, and augmented reality.',
     links: [

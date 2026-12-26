@@ -56,10 +56,11 @@ export default function ProjectRow({ project, featured, index }: Props) {
             <button
               className="expand-btn"
               aria-label={`Expand ${project.title} screenshot`}
-              onClick={() =>
+              onClick={(e) =>
                 lightbox.open(
                   project.expandSrc ?? project.imageSrc!,
-                  project.title
+                  project.title,
+                  e.currentTarget
                 )
               }
             >

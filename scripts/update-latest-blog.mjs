@@ -3,12 +3,13 @@ import path from 'node:path';
 
 const BLOG_URL = process.env.BLOG_URL ?? 'https://blog.wenhaohe.com';
 const POSTS_API_URL = process.env.BLOG_POSTS_API_URL ?? `${BLOG_URL}/api/posts`;
+const REQUEST_TIMEOUT_MS = 10_000;
 const OUTPUT_FILE = path.join(process.cwd(), 'src/data/generated/latestBlog.ts');
 const FALLBACK_LATEST_BLOG = {
   title: 'Layoffs Aren’t Random. Companies Just Can’t Measure Real Value',
   dateText: '4/2/2026',
   statusText: 'Recent: Layoffs Aren’t Random. Companies Just Can’t Measure Real Value (4/2/2026)',
-  url: 'https://blog.wenhaohe.com/#post/layoffs-arent-random-companies-just-cant-measure-real-value',
+  url: 'https://blog.wenhaohe.com/posts/layoffs-arent-random-companies-just-cant-measure-real-value',
 };
 
 function pickPosts(payload) {
@@ -62,7 +63,7 @@ function latestBlogFor(post) {
 
 function urlFor(post) {
   if (typeof post.url === 'string' && post.url) return post.url;
-  if (typeof post.slug === 'string' && post.slug) return `${BLOG_URL}/#post/${post.slug}`;
+  if (typeof post.slug === 'string' && post.slug) return `${BLOG_URL}/posts/${post.slug}`;
   return BLOG_URL;
 }
 
@@ -102,6 +103,7 @@ async function readExistingLatestBlog() {
 try {
   const response = await fetch(POSTS_API_URL, {
     headers: { accept: 'application/json' },
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
   });
 
   if (!response.ok) {

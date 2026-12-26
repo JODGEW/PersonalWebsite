@@ -56,6 +56,7 @@
 .terminal-page .btn {
   width: 12px;
   height: 12px;
+  padding: 0; /* the site-wide .btn padding would stretch the dots */
   border-radius: 50%;
   border: 0.5px solid rgba(0, 0, 0, 0.12);
 }
@@ -112,27 +113,6 @@
   width: 100%;
   text-align: left;
   overflow-x: auto;
-}
-
-.terminal-page .ascii-art span {
-  display: block;
-  font-family: "Menlo", "SF Mono", "Monaco", monospace;
-  white-space: pre-wrap;
-  word-wrap: break-word;
-  font-size: 1em;
-  color: #000;
-}
-
-@media (max-width: 768px) {
-  .terminal-page .ascii-art span {
-    font-size: 0.7em;
-  }
-}
-
-@media (max-width: 550px) {
-  .terminal-page .ascii-art span {
-    font-size: 0.5em;
-  }
 }
 
 /* ---- Cursor ---- */
@@ -329,6 +309,17 @@
 
 @keyframes dots-blink {
   50% { opacity: 0; }
+}
+
+/* ---- Reduced motion ---- */
+
+/* These start transparent and are revealed by animations that are switched off here. */
+@media (prefers-reduced-motion: reduce) {
+  .terminal-page .liner,
+  .terminal-page .crt-transition.active,
+  .terminal-page .crt-transition.active .crt-text {
+    opacity: 1;
+  }
 }
 
 /* ---- Responsive ---- */

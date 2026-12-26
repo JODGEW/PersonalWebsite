@@ -11,7 +11,7 @@ export const personalInfo: PersonalInfo = {
   linkedIn: 'https://www.linkedin.com/in/wenhao-he-77126a230/',
   blogUrl: 'https://blog.wenhaohe.com',
   resumePath: '/files/Wenhao_He.pdf',
-  portraitPath: '/images/profile-cutout.png',
+  portraitPath: '/images/profile-cutout.webp',
 };
 
 export const heroFacts: HeroFact[] = [

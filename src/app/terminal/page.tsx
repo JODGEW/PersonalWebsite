@@ -7,7 +7,11 @@ import './terminal.css';
 interface OutputLine {
   text: string;
   className: string;
+  /** Visitor input: shown as plain text. Other lines are trusted markup from `data/terminal`. */
+  isInput?: boolean;
 }
+
+const LINE_DELAY_MS = 80;
 
 export default function TerminalPage() {
   const [lines, setLines] = useState<OutputLine[]>([]);
@@ -20,25 +24,57 @@ export default function TerminalPage() {
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
 
+  // Lines still to be typed out, and the one timer that is pending at any moment
+  // (next line, or the hand-off to the portfolio after `start`).
+  const queueRef = useRef<OutputLine[]>([]);
+  const timerRef = useRef<number | undefined>(undefined);
+
+  const printNext = useCallback(() => {
+    const next = queueRef.current.shift();
+    if (!next) return;
+    setLines((prev) => [...prev, next]);
+    timerRef.current = window.setTimeout(printNext, LINE_DELAY_MS);
+  }, []);
+
   const addLines = useCallback(
-    (newLines: string[], className: string, delayMs: number) => {
-      newLines.forEach((text, i) => {
-        setTimeout(() => {
-          setLines((prev) => [...prev, { text, className }]);
-        }, i * delayMs);
-      });
-      return (newLines.length - 1) * delayMs;
+    (newLines: string[], className: string) => {
+      queueRef.current = newLines.map((text) => ({ text, className }));
+      printNext();
     },
-    []
+    [printNext]
   );
+
+  /** Stops the typing effect and returns whatever had not been printed yet. */
+  const takePending = useCallback(() => {
+    window.clearTimeout(timerRef.current);
+    const pending = queueRef.current;
+    queueRef.current = [];
+    return pending;
+  }, []);
 
   // Show initial banner
   useEffect(() => {
     const isMobile = window.innerWidth <= 768;
     const bannerLines = isMobile ? mobileBanner : banner;
-    addLines(bannerLines, '', 80);
+    addLines(bannerLines, '');
     textareaRef.current?.focus();
-  }, [addLines]);
+    return () => {
+      takePending();
+      setLines([]);
+    };
+  }, [addLines, takePending]);
+
+  // Coming back after `start` can restore this page as it was left, behind the
+  // transition overlay with no prompt.
+  useEffect(() => {
+    const onPageShow = (e: PageTransitionEvent) => {
+      if (!e.persisted) return;
+      setCrtActive(false);
+      setShowCommand(true);
+    };
+    window.addEventListener('pageshow', onPageShow);
+    return () => window.removeEventListener('pageshow', onPageShow);
+  }, []);
 
   // Auto-scroll
   useEffect(() => {
@@ -61,35 +97,41 @@ export default function TerminalPage() {
     (cmd: string) => {
       const trimmed = cmd.trim().toLowerCase();
 
+      // Finish any output still being typed so it can't mix with this command's.
+      const pending = takePending();
       setLines((prev) => [
         ...prev,
+        ...pending,
         {
           text: `visitor@wenhaohe:~$ ${cmd.trim()}`,
           className: 'no-animation',
+          isInput: true,
         },
       ]);
 
       switch (trimmed) {
         case 'help':
-          addLines(help, 'color2 margin', 80);
+          addLines(help, 'color2 margin');
           break;
-        case 'start': {
+        case 'start':
           setShowCommand(false);
-          const duration = addLines(startText, 'color2 margin', 80);
-          setTimeout(() => {
+          setLines((prev) => [
+            ...prev,
+            ...startText.map((text) => ({ text, className: 'color2 margin' })),
+          ]);
+          timerRef.current = window.setTimeout(() => {
             setCrtActive(true);
-            setTimeout(() => {
+            timerRef.current = window.setTimeout(() => {
               window.location.href = '/';
             }, 1200);
-          }, duration + 300);
+          }, 300);
           break;
-        }
         case 'clear':
-          setTimeout(() => setLines([]), 1);
+          setLines([]);
           break;
         case 'banner': {
           const isMobile = window.innerWidth <= 768;
-          addLines(isMobile ? mobileBanner : banner, '', 80);
+          addLines(isMobile ? mobileBanner : banner, '');
           break;
         }
         default:
@@ -103,7 +145,7 @@ export default function TerminalPage() {
           break;
       }
     },
-    [addLines]
+    [addLines, takePending]
   );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -141,23 +183,27 @@ export default function TerminalPage() {
         </div>
       </div>
 
-      <div className="window">
+      <main className="window">
         <div className="titlebar">
           <div className="titlebar-buttons">
             <span className="btn btn-close"></span>
             <span className="btn btn-minimize"></span>
             <span className="btn btn-maximize"></span>
           </div>
-          <div className="titlebar-title">
+          <h1 className="titlebar-title">
             visitor@wenhaohe — zsh — 80×24
-          </div>
+          </h1>
         </div>
 
         <div className="terminal-body" ref={bodyRef}>
           <div className="terminal">
             <div className="ascii-art">
               {lines.map((line, i) =>
-                line.text === '<br>' ? (
+                line.isInput ? (
+                  <p key={i} className={`output-line ${line.className}`}>
+                    {line.text}
+                  </p>
+                ) : line.text === '<br>' ? (
                   <br key={i} />
                 ) : (
                   <p
@@ -177,6 +223,7 @@ export default function TerminalPage() {
             >
               <textarea
                 ref={textareaRef}
+                aria-label="Terminal command"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
@@ -189,7 +236,7 @@ export default function TerminalPage() {
             </div>
           )}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

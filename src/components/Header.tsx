@@ -38,14 +38,31 @@ export default function Header() {
 
   useEffect(() => {
     if (!menuOpen) return;
-    const closeOnEscape = (event: KeyboardEvent) => {
+    const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setMenuOpen(false);
         document.getElementById('menu-toggle')?.focus();
       }
+      // Keep Tab on the menu links and the toggle; everything else is covered.
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        const stops = [
+          ...document.querySelectorAll<HTMLElement>('#main-nav a, #menu-toggle'),
+        ];
+        const step = event.shiftKey ? stops.length - 1 : 1;
+        const current = stops.indexOf(document.activeElement as HTMLElement);
+        stops[(current + step) % stops.length].focus();
+      }
     };
-    document.addEventListener('keydown', closeOnEscape);
-    return () => document.removeEventListener('keydown', closeOnEscape);
+    // The menu only exists below this width (see globals.css).
+    const desktop = window.matchMedia('(min-width: 901px)');
+    const closeOnDesktop = () => setMenuOpen(false);
+    document.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', closeOnDesktop);
+    };
   }, [menuOpen]);
 
   const handleNavClick = useCallback(
@@ -65,14 +82,14 @@ export default function Header() {
           <a
             href="#home"
             className="wordmark"
-            aria-label={`${personalInfo.name} — home`}
+            aria-label={`${personalInfo.name} ${personalInfo.nickname} — home`}
             onClick={(e) => {
               e.preventDefault();
               setMenuOpen(false);
               scrollToTop();
             }}
           >
-            <span className="wordmark-name">{personalInfo.name}</span>
+            <span className="wordmark-name">{personalInfo.name}</span>{' '}
             <span className="wordmark-alias">{personalInfo.nickname}</span>
           </a>
 

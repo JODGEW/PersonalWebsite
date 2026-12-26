@@ -14,6 +14,9 @@ export function scrollToSection(id: string) {
     top: el.getBoundingClientRect().top + window.scrollY - HEADER_OFFSET,
     behavior: prefersReducedMotion() ? 'auto' : 'smooth',
   });
+  // Keyboard focus follows the jump, as it would for a plain #anchor link.
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
 }
 
 export function scrollToTop() {

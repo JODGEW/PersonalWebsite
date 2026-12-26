@@ -15,20 +15,28 @@ export function useActiveSection() {
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
-    function onScroll() {
+    function update() {
       let current = '';
       for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
         if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= 160 && rect.bottom > 160) current = id;
+        if (el.getBoundingClientRect().top <= 160) current = id;
+      }
+      // The last section is too short to reach the line above on most screens.
+      const { scrollHeight } = document.documentElement;
+      if (window.scrollY > 0 && window.innerHeight + window.scrollY >= scrollHeight - 2) {
+        current = SECTION_IDS[SECTION_IDS.length - 1];
       }
       setActiveSection(current);
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
   }, []);
 
   return activeSection;

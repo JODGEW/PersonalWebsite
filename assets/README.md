@@ -9,7 +9,7 @@ version-controlled, never deployed.
 
 | File | Why it's here |
 | --- | --- |
-| `profile.png` | Original white-ground headshot. The site uses `public/images/profile-cutout.png`, the background-removed version derived from it. |
+| `profile.png` | Original white-ground headshot. The site uses `public/images/profile-cutout.webp`, a resized copy of `profile-cutout.png`, the background-removed version derived from it. |
 | `movie-recommendation-system.png` | Card image for the Movie Recommendation System project, dropped from Selected work. |
 | `CV.png` | Card image for the Fruit / Vegetable Detection project, dropped from Selected work. |
 

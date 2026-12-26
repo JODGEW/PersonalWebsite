@@ -101,6 +101,11 @@ summary:focus-visible {
   outline-offset: 3px;
 }
 
+/* Focused only from scrollToSection, as a starting point for the next Tab. */
+section:focus {
+  outline: none;
+}
+
 ::selection {
   background: var(--ink);
   color: var(--on-ink);
@@ -465,6 +470,12 @@ img {
 }
 .btn-quiet:hover {
   color: var(--ink);
+}
+
+/* --faint falls short of 4.5:1 on the tinted panels, so small labels there use --muted. */
+.hero-side,
+.work-row.featured {
+  --faint: var(--muted);
 }
 
 /* Portrait + facts */
@@ -1342,7 +1353,7 @@ img {
   .site-nav {
     position: fixed;
     top: 0;
-    right: -100%;
+    right: 0;
     width: 74%;
     max-width: 320px;
     height: 100vh;
@@ -1352,12 +1363,15 @@ img {
     background: var(--paper);
     border-left: 1px solid var(--rule);
     padding: 96px 28px;
-    transition: right 0.3s ease;
+    /* Clipped rather than parked off-screen: an off-screen panel widens the
+       mobile layout viewport and drags fixed elements out of view with it. */
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 0.3s ease;
     z-index: 901;
     visibility: hidden;
   }
   .site-nav.open {
-    right: 0;
+    clip-path: inset(0);
     visibility: visible;
   }
   .site-nav a {
