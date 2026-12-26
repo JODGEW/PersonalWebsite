@@ -17,7 +17,7 @@ const EXISTING = {
 };
 
 /** Runs the script in a temp project against a local fake API; returns what it wrote. */
-async function run(t, handler, { existing = EXISTING } = {}) {
+async function run(t, handler, { existing = EXISTING, requireLatest = '' } = {}) {
   const server = createServer(handler);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   const cwd = await mkdtemp(path.join(tmpdir(), 'latest-blog-'));
@@ -28,9 +28,10 @@ async function run(t, handler, { existing = EXISTING } = {}) {
   });
 
   const output = path.join(cwd, 'src/data/generated/latestBlog.ts');
+  const before = `export const latestBlog = ${JSON.stringify(existing, null, 2)} as const;\n`;
   if (existing) {
     await mkdir(path.dirname(output), { recursive: true });
-    await writeFile(output, `export const latestBlog = ${JSON.stringify(existing, null, 2)} as const;\n`);
+    await writeFile(output, before);
   }
 
   const code = await new Promise((resolve) => {
@@ -40,6 +41,7 @@ async function run(t, handler, { existing = EXISTING } = {}) {
         ...process.env,
         BLOG_URL: 'https://blog.example.test',
         BLOG_POSTS_API_URL: `http://127.0.0.1:${server.address().port}/api/posts`,
+        REQUIRE_LATEST_BLOG: requireLatest,
       },
       timeout: 20_000,
     }, (error) => resolve(error ? (error.code ?? error.signal) : 0));
@@ -48,6 +50,7 @@ async function run(t, handler, { existing = EXISTING } = {}) {
   const written = await readFile(output, 'utf8');
   return {
     code,
+    untouched: written === before,
     latest: JSON.parse(written.replace('export const latestBlog = ', '').replace(' as const;', '')),
   };
 }
@@ -106,6 +109,43 @@ describe('update-latest-blog', { concurrency: true }, () => {
       res.writeHead(200, { 'content-type': 'application/json' });
       res.write('[');
     });
+
+    assert.equal(code, 0);
+    assert.deepEqual(latest, { ...EXISTING, source: 'fallback' });
+  });
+
+  // REQUIRE_LATEST_BLOG=true is what scheduled deploys set.
+  const failures = {
+    'the API returns an error': json({ message: 'nope' }, 500),
+    'the list is empty': json([]),
+    'the API never answers': () => {},
+    'the response body stalls': (_req, res) => {
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.write('[');
+    },
+  };
+
+  for (const [name, handler] of Object.entries(failures)) {
+    test(`when required, exits 1 and leaves the file alone if ${name}`, async (t) => {
+      const { code, untouched } = await run(t, handler, { requireLatest: 'true' });
+
+      assert.equal(code, 1);
+      assert.equal(untouched, true);
+    });
+  }
+
+  test('when required, still writes the newest post', async (t) => {
+    const { code, latest } = await run(t, json([
+      { title: 'Newer post', slug: 'newer-post', publishedAt: '2030-03-04T15:00:00Z' },
+    ]), { requireLatest: 'true' });
+
+    assert.equal(code, 0);
+    assert.equal(latest.title, 'Newer post');
+    assert.equal(latest.url, 'https://blog.example.test/posts/newer-post');
+  });
+
+  test('REQUIRE_LATEST_BLOG=false still falls back', async (t) => {
+    const { code, latest } = await run(t, json({ message: 'nope' }, 500), { requireLatest: 'false' });
 
     assert.equal(code, 0);
     assert.deepEqual(latest, { ...EXISTING, source: 'fallback' });

@@ -3,7 +3,6 @@
 import Image from 'next/image';
 import { ArrowUpRight, ChevronDown, Expand } from 'lucide-react';
 import type { ProjectItem } from '@/types';
-import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { useLightbox } from './ImageLightbox';
 import AudioPlayer from './AudioPlayer';
 
@@ -33,13 +32,9 @@ interface Props {
 
 export default function ProjectRow({ project, featured, index }: Props) {
   const lightbox = useLightbox();
-  const { ref, active } = useScrollReveal<HTMLElement>();
 
   return (
-    <article
-      ref={ref}
-      className={`work-row reveal ${featured ? 'featured' : ''} ${active ? 'active' : ''}`}
-    >
+    <article className={`work-row ${featured ? 'featured' : ''}`}>
       <div className="work-media">
         {project.mediaType === 'image' && project.imageSrc && (
           <div className="work-frame">

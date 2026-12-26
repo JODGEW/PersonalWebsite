@@ -25,8 +25,10 @@ from `localStorage`, falling back to `prefers-color-scheme`, and stamps it on
 it's on system it tracks the OS live.
 
 **The latest post is fetched at build time.** A prebuild step reads my blog's
-API and writes the newest post into the bundle, so the Writing section stays
-current without the page making a request at runtime.
+API and writes the newest post into the bundle, so the page makes no request at
+runtime. The site rebuilds on every push and once a day, so a new post shows up
+within about a day. If the blog doesn't answer, the daily run fails and the live
+site stays as it is; other builds keep the last saved post.
 
 ## Running it
 
@@ -43,7 +45,7 @@ src/
   app/         # routes, global styles, the pre-paint theme script
   components/  # section components
   data/        # all site copy and figures
-  hooks/       # theme, scroll reveal, active section, clipboard
+  hooks/       # theme, active section, clipboard
   types/       # shapes for everything in data/
 public/        # images, résumé, papers — copied into the export as-is
 assets/        # source images kept in the repo but out of the build

@@ -1,27 +1,62 @@
 import type { Metadata } from 'next';
-import { Instrument_Sans, Playfair_Display, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 
-const instrumentSans = Instrument_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+// Google Fonts' latin subsets, kept in the repo so builds need no network. The
+// loader only accepts literals, so the unicode-range is repeated for each font.
+const instrumentSans = localFont({
+  src: [
+    { path: './fonts/instrument-sans/InstrumentSans-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/instrument-sans/InstrumentSans-latin.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/instrument-sans/InstrumentSans-latin.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/instrument-sans/InstrumentSans-latin.woff2', weight: '700', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-main',
+  declarations: [
+    {
+      prop: 'unicode-range',
+      value:
+        'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+    },
+  ],
 });
 
-const playfairDisplay = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+const playfairDisplay = localFont({
+  src: [
+    { path: './fonts/playfair-display/PlayfairDisplay-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/playfair-display/PlayfairDisplay-latin.woff2', weight: '500', style: 'normal' },
+    { path: './fonts/playfair-display/PlayfairDisplay-latin.woff2', weight: '600', style: 'normal' },
+    { path: './fonts/playfair-display/PlayfairDisplay-Italic-latin.woff2', weight: '400', style: 'italic' },
+    { path: './fonts/playfair-display/PlayfairDisplay-Italic-latin.woff2', weight: '500', style: 'italic' },
+    { path: './fonts/playfair-display/PlayfairDisplay-Italic-latin.woff2', weight: '600', style: 'italic' },
+  ],
   display: 'swap',
   variable: '--font-display',
+  adjustFontFallback: 'Times New Roman',
+  declarations: [
+    {
+      prop: 'unicode-range',
+      value:
+        'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+    },
+  ],
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500'],
+const jetbrainsMono = localFont({
+  src: [
+    { path: './fonts/jetbrains-mono/JetBrainsMono-latin.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/jetbrains-mono/JetBrainsMono-latin.woff2', weight: '500', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-alt',
+  declarations: [
+    {
+      prop: 'unicode-range',
+      value:
+        'U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD',
+    },
+  ],
 });
 
 export const metadata: Metadata = {

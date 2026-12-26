@@ -4,6 +4,8 @@ import path from 'node:path';
 const BLOG_URL = process.env.BLOG_URL ?? 'https://blog.wenhaohe.com';
 const POSTS_API_URL = process.env.BLOG_POSTS_API_URL ?? `${BLOG_URL}/api/posts`;
 const REQUEST_TIMEOUT_MS = 10_000;
+// Scheduled deploys set this: fail the build rather than redeploy the fallback post.
+const REQUIRE_LATEST_BLOG = process.env.REQUIRE_LATEST_BLOG === 'true';
 const OUTPUT_FILE = path.join(process.cwd(), 'src/data/generated/latestBlog.ts');
 const FALLBACK_LATEST_BLOG = {
   title: 'Layoffs Aren’t Random. Companies Just Can’t Measure Real Value',
@@ -124,6 +126,11 @@ try {
 
   console.log(`Updated latest blog title: ${latestPost.title}`);
 } catch (error) {
+  if (REQUIRE_LATEST_BLOG) {
+    console.error(`Could not fetch the latest blog post. ${error.message}`);
+    process.exit(1);
+  }
+
   const latestBlog = await readExistingLatestBlog();
   await writeLatestBlog({
     ...latestBlog,
