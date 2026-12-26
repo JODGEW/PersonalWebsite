@@ -17,5 +17,5 @@ export const personalInfo: PersonalInfo = {
 export const heroFacts: HeroFact[] = [
   { key: 'Role', value: 'SWE & Founder, ResumeMatch' },
   { key: 'Certified', value: 'AWS Developer, Assoc.' },
-  { key: 'Education', value: 'M.S. AI · UB (SUNY)' },
+  { key: 'Education', value: 'M.S. Eng. Science (AI)' },
 ];
